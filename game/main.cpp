@@ -1,3 +1,4 @@
+#include <windows.h>
 #include <SFML/Graphics.hpp>
 #include <imgui.h>
 #include <imgui-SFML.h>
@@ -21,7 +22,8 @@
 int main()
 {
     setlocale(LC_ALL, "Russian");
-
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     Player player;
     GameEvents events;
     GameLog log;
