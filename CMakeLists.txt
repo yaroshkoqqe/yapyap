@@ -52,3 +52,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     SFML::System
     ImGui-SFML::ImGui-SFML
 )
+if(MSVC)
+    target_compile_options(yapyap PRIVATE /utf-8)
+endif()
