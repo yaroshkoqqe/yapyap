@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
@@ -133,8 +133,7 @@
     <ClCompile Include="Paladin.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="CharacterFactory.cpp" />
-    <ClCompile Include="Source.cpp" />
-  </ItemGroup>
+    <ClCompile Include="GameEvents.cpp" /><ClCompile Include="GameLog.cpp" /><ClCompile Include="GameStatistics.cpp" /><ClCompile Include="main.cpp" /></ItemGroup>
   <ItemGroup>
     <ClInclude Include="NPC.h" />
     <ClInclude Include="Weapon.h" />
@@ -146,7 +145,8 @@
     <ClInclude Include="PlayerClass.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="CharacterFactory.h" />
-  </ItemGroup>
+    <ClInclude Include="WeaponQuality.h" />
+  <ClInclude Include="GameEvents.h" /><ClInclude Include="IGameEventListener.h" /><ClInclude Include="GameLog.h" /><ClInclude Include="GameStatistics.h" /><ClInclude Include="Race.h" /></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

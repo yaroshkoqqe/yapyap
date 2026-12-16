@@ -1,36 +1,28 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <ItemGroup>
     <Filter Include="Исходные файлы">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx</Extensions>
     </Filter>
     <Filter Include="Файлы заголовков">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Файлы ресурсов">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+      <Extensions>h;hh;hpp;hxx;h++</Extensions>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Source.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="NPC.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="NPC.h">
-      <Filter>Исходные файлы</Filter>
-    </ClInclude>
-      <ClCompile Include="Warrior.cpp"><Filter>Исходные файлы</Filter></ClCompile>
+    <ClCompile Include="NPC.cpp"><Filter>Исходные файлы</Filter></ClCompile>
+    <ClCompile Include="Warrior.cpp"><Filter>Исходные файлы</Filter></ClCompile>
     <ClCompile Include="Wizard.cpp"><Filter>Исходные файлы</Filter></ClCompile>
     <ClCompile Include="Paladin.cpp"><Filter>Исходные файлы</Filter></ClCompile>
     <ClCompile Include="Player.cpp"><Filter>Исходные файлы</Filter></ClCompile>
     <ClCompile Include="CharacterFactory.cpp"><Filter>Исходные файлы</Filter></ClCompile>
+    <ClCompile Include="GameEvents.cpp"><Filter>Исходные файлы</Filter></ClCompile>
+    <ClCompile Include="GameLog.cpp"><Filter>Исходные файлы</Filter></ClCompile>
+    <ClCompile Include="GameStatistics.cpp"><Filter>Исходные файлы</Filter></ClCompile>
+  <ClCompile Include="main.cpp"><Filter>Исходные файлы</Filter></ClCompile></ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NPC.h"><Filter>Файлы заголовков</Filter></ClInclude>
     <ClInclude Include="Weapon.h"><Filter>Файлы заголовков</Filter></ClInclude>
     <ClInclude Include="Spell.h"><Filter>Файлы заголовков</Filter></ClInclude>
     <ClInclude Include="Warrior.h"><Filter>Файлы заголовков</Filter></ClInclude>
@@ -40,5 +32,10 @@
     <ClInclude Include="PlayerClass.h"><Filter>Файлы заголовков</Filter></ClInclude>
     <ClInclude Include="GameState.h"><Filter>Файлы заголовков</Filter></ClInclude>
     <ClInclude Include="CharacterFactory.h"><Filter>Файлы заголовков</Filter></ClInclude>
-</ItemGroup>
+    <ClInclude Include="WeaponQuality.h"><Filter>Файлы заголовков</Filter></ClInclude>
+    <ClInclude Include="GameEvents.h"><Filter>Файлы заголовков</Filter></ClInclude>
+    <ClInclude Include="IGameEventListener.h"><Filter>Файлы заголовков</Filter></ClInclude>
+    <ClInclude Include="GameLog.h"><Filter>Файлы заголовков</Filter></ClInclude>
+    <ClInclude Include="GameStatistics.h"><Filter>Файлы заголовков</Filter></ClInclude>
+  <ClInclude Include="Race.h"><Filter>Файлы заголовков</Filter></ClInclude></ItemGroup>
 </Project>
