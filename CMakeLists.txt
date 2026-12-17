@@ -53,5 +53,5 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     ImGui-SFML::ImGui-SFML
 )
 if(MSVC)
-    target_compile_options(yapyap PRIVATE /utf-8)
+    target_compile_options(yapyap PRIVATE /source_charset:utf-8)
 endif()
