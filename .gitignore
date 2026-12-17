@@ -1,38 +1,22 @@
+
 # Visual Studio
 .vs/
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
 
-# Build output
+# CMake
+out/
+build/
+cmake-build-*/
+
+# Visual Studio build
+x64/
 Debug/
 Release/
-x64/
-x86/
-[Bb]in/
-[Oo]bj/
-[Dd]ebug*/
-[Rr]elease*/
-
-# Compiled files
-*.obj
-*.o
-*.exe
-*.dll
 *.pdb
 *.ilk
-*.pch
-*.lib
-*.idb
-*.tlog
-*.lastbuildstate
+*.obj
+*.exe
 
-# Visual Studio cache and generated files
-ipch/
-*.VC.db
-*.VC.VC.opendb
+# Temporary
+*.cache
+*.db
 
-# Windows
-Thumbs.db
-Desktop.ini
