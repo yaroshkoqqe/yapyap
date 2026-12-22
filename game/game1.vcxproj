@@ -146,7 +146,7 @@
     <ClInclude Include="GameState.h" />
     <ClInclude Include="CharacterFactory.h" />
     <ClInclude Include="WeaponQuality.h" />
-  <ClInclude Include="GameEvents.h" /><ClInclude Include="IGameEventListener.h" /><ClInclude Include="GameLog.h" /><ClInclude Include="GameStatistics.h" /><ClInclude Include="Race.h" /></ItemGroup>
+  <ClInclude Include="GameEvents.h" /><ClInclude Include="IGameEventListener.h" /><ClInclude Include="GameLog.h" /><ClInclude Include="GameStatistics.h" /></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

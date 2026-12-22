@@ -2,7 +2,6 @@
 #include <string>
 #include <iosfwd>
 #include "PlayerClass.h"
-#include "Race.h"
 
 class GameEvents;
 
@@ -18,15 +17,12 @@ protected:
 private:
     bool isEnemy{true};
     GameEvents* events{nullptr};
-    Race race{Race::Human};
 
 public:
     virtual ~NPC() = default;
 
     void SetEvents(GameEvents& value);
     unsigned int GetDamage() const;
-    Race GetRace() const;
-    void SetRace(Race value);
     unsigned int GetHealth() const;
     void SetHealth(unsigned int value);
     unsigned int ReceiveDamage(unsigned int amount);

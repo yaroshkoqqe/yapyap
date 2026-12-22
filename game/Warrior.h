@@ -21,7 +21,12 @@ public:
     void GetInfo() override;
     short GetStrength() const;
     Weapon& GetWeapon();
-    void AddWeapon(std::string name, int damage);
+    void AddWeapon(std::string name, int damage, WeaponQuality quality = WeaponQuality::common);
+    void AddRandomWeapon(unsigned int level = 1);
+    std::size_t GetWeaponCount() const;
+    const Weapon* GetWeaponAt(std::size_t index) const;
+    bool EquipWeapon(std::size_t index);
+    bool CompareWeapons(std::size_t first, std::size_t second) const;
     void Recalculate() override;
     void SortWeapons();
     void BestWeapon() const;

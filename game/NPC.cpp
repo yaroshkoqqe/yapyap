@@ -13,24 +13,7 @@ void NPC::SetEvents(GameEvents& value)
 
 unsigned int NPC::GetDamage() const
 {
-    double multiplier = 1.0;
-    if (race == Race::Demon) multiplier = 1.2;
-    else if (race == Race::Dragonborn || race == Race::Nephilim) multiplier = 1.1;
-    return static_cast<unsigned int>(damage * multiplier);
-}
-
-Race NPC::GetRace() const
-{
-    return race;
-}
-
-void NPC::SetRace(Race value)
-{
-    double oldMultiplier = race == Race::Dragonborn ? 1.2 : race == Race::Nephilim ? 1.1 : 1.0;
-    double newMultiplier = value == Race::Dragonborn ? 1.2 : value == Race::Nephilim ? 1.1 : 1.0;
-    if (oldMultiplier != newMultiplier)
-        health = static_cast<unsigned int>(health / oldMultiplier * newMultiplier);
-    race = value;
+    return damage;
 }
 
 unsigned int NPC::GetHealth() const
@@ -54,8 +37,7 @@ unsigned int NPC::ReceiveDamage(unsigned int amount)
 
 unsigned int NPC::GetArmor() const
 {
-    double multiplier = race == Race::Angel ? 1.2 : race == Race::Nephilim ? 1.1 : 1.0;
-    return static_cast<unsigned int>(armor * multiplier);
+    return armor;
 }
 
 short NPC::GetLevel() const

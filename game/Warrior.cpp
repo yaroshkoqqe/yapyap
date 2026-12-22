@@ -59,12 +59,63 @@ Weapon& Warrior::GetWeapon()
     return weapons.back();
 }
 
-void Warrior::AddWeapon(std::string value, int valueDamage)
+void Warrior::AddWeapon(std::string value, int valueDamage, WeaponQuality quality)
 {
     Weapon weapon;
     weapon.name = std::move(value);
     weapon.damage = valueDamage > 0 ? static_cast<unsigned int>(valueDamage) : 0;
-    weapons.push_back(weapon);
+    weapon.quality = quality;
+    weapons.push_back(std::move(weapon));
+}
+
+void Warrior::AddRandomWeapon(unsigned int level)
+{
+    Weapon weapon = GenerateRandomWeapon(level);
+    std::cout << "Найдено оружие: " << weapon.name
+              << " | " << GetWeaponQualityName(weapon.quality)
+              << " | базовый урон: " << weapon.damage
+              << " | итоговый урон: " << weapon.GetEffectiveDamage() << '\n';
+    weapons.push_back(std::move(weapon));
+}
+
+std::size_t Warrior::GetWeaponCount() const
+{
+    return weapons.size();
+}
+
+const Weapon* Warrior::GetWeaponAt(std::size_t index) const
+{
+    return index < weapons.size() ? &weapons[index] : nullptr;
+}
+
+bool Warrior::EquipWeapon(std::size_t index)
+{
+    if (index >= weapons.size())
+        return false;
+    std::swap(weapons[index], weapons.back());
+    return true;
+}
+
+bool Warrior::CompareWeapons(std::size_t first, std::size_t second) const
+{
+    if (first >= weapons.size() || second >= weapons.size() || first == second)
+        return false;
+
+    const Weapon& a = weapons[first];
+    const Weapon& b = weapons[second];
+    std::cout << "\nСравнение оружия:\n"
+              << a.name << " (" << GetWeaponQualityName(a.quality) << "): "
+              << a.GetEffectiveDamage() << " урона\n"
+              << b.name << " (" << GetWeaponQualityName(b.quality) << "): "
+              << b.GetEffectiveDamage() << " урона\n"
+              << "Разница: ";
+    if (a.GetEffectiveDamage() > b.GetEffectiveDamage())
+        std::cout << a.GetEffectiveDamage() - b.GetEffectiveDamage() << " в пользу первого оружия.\n";
+    else if (b.GetEffectiveDamage() > a.GetEffectiveDamage())
+        std::cout << b.GetEffectiveDamage() - a.GetEffectiveDamage() << " в пользу второго оружия.\n";
+    else
+        std::cout << "оружие равно по итоговому урону.\n";
+    return true;
 }
 
 void Warrior::Recalculate()
@@ -90,8 +141,9 @@ void Warrior::BestWeapon() const
 
     const auto best = std::max_element(weapons.begin(), weapons.end());
     std::cout << "Лучшее оружие: " << best->name
-              << ", урон: " << best->damage
-              << ", качество: " << static_cast<int>(best->quality) << '\n';
+              << ", редкость: " << GetWeaponQualityName(best->quality)
+              << ", базовый урон: " << best->damage
+              << ", итоговый урон: " << best->GetEffectiveDamage() << '\n';
 }
 
 void Warrior::EqualWeapons() const
@@ -123,8 +175,10 @@ void Warrior::ShowWeapons() const
 
     for (const auto& weapon : weapons)
         std::cout << "Название: " << weapon.name
-                  << " | Урон: " << weapon.damage
-                  << " | Качество: " << static_cast<int>(weapon.quality) << '\n';
+                  << " | Редкость: " << GetWeaponQualityName(weapon.quality)
+                  << " | Базовый урон: " << weapon.damage
+                  << " | Итоговый урон: " << weapon.GetEffectiveDamage()
+                  << ( &weapon == &weapons.back() ? " | Экипировано" : "") << '\n';
 }
 
 void Warrior::SaveWarrior(std::ostream& out) const
@@ -176,5 +230,5 @@ unsigned int Warrior::GetBestWeaponDamage() const
     if (weapons.empty())
         return 0;
     const auto best = std::max_element(weapons.begin(), weapons.end());
-    return best->damage;
+    return best->GetEffectiveDamage();
 }

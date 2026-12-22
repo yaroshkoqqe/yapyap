@@ -1,0 +1,22 @@
+
+# Visual Studio
+.vs/
+
+# CMake
+out/
+build/
+cmake-build-*/
+
+# Visual Studio build
+x64/
+Debug/
+Release/
+*.pdb
+*.ilk
+*.obj
+*.exe
+
+# Temporary
+*.cache
+*.db
+

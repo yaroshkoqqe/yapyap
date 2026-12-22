@@ -37,5 +37,5 @@
     <ClInclude Include="IGameEventListener.h"><Filter>Файлы заголовков</Filter></ClInclude>
     <ClInclude Include="GameLog.h"><Filter>Файлы заголовков</Filter></ClInclude>
     <ClInclude Include="GameStatistics.h"><Filter>Файлы заголовков</Filter></ClInclude>
-  <ClInclude Include="Race.h"><Filter>Файлы заголовков</Filter></ClInclude></ItemGroup>
+</ItemGroup>
 </Project>

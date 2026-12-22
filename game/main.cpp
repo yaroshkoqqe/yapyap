@@ -1,6 +1,8 @@
+#include <Windows.h>
 #include <SFML/Graphics.hpp>
 #include <imgui.h>
 #include <imgui-SFML.h>
+#include <algorithm>
 #include <array>
 #include <clocale>
 #include <cstring>
@@ -20,8 +22,8 @@
 
 int main()
 {
-    setlocale(LC_ALL, "Russian");
-
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     Player player;
     GameEvents events;
     GameLog log;
@@ -32,7 +34,7 @@ int main()
 
     GameState currentState = GameState::MainMenu;
     int selectedClass = 0;
-    int selectedQuality = 1;
+    int selectedQuality = 0;
     std::array<const char*, 3> classes{"Воин", "Маг", "Паладин"};
     std::array<const char*, 5> qualities{"Обычное", "Необычное", "Редкое", "Эпическое", "Легендарное"};
     std::array<PlayerClass, 3> classValues{PlayerClass::Warrior, PlayerClass::Wizard, PlayerClass::Paladin};
@@ -40,6 +42,9 @@ int main()
     std::array<char, 64> heroName{};
     std::memcpy(heroName.data(), "Герой", sizeof("Герой"));
     std::string status;
+    int compareWeaponA = 0;
+    int compareWeaponB = 1;
+    int equipWeaponIndex = 0;
 
     sf::RenderWindow window(sf::VideoMode({1000, 700}), "yapyap");
     window.setFramerateLimit(60);
@@ -88,13 +93,6 @@ int main()
                 currentState = GameState::CharacterCreation;
             if (ImGui::Button("Сюжет", ImVec2(-1, 42)))
                 currentState = GameState::Story;
-            if (ImGui::Button("Прокрутить расу", ImVec2(-1, 42)))
-            {
-                if (player.GetCharacter() && player.GetRaceSpins() > 0)
-                    status = std::string("Выпала раса: ") + GetRaceName(player.RollRace()) + ". Осталось прокруток: " + std::to_string(player.GetRaceSpins());
-                else
-                    status = player.GetCharacter() ? "Нет доступных прокруток." : "Сначала создай героя.";
-            }
             if (ImGui::Button("Характеристики", ImVec2(-1, 42)))
                 currentState = GameState::CharacterInfo;
             if (ImGui::Button("Повысить уровень", ImVec2(-1, 42)))
@@ -107,6 +105,8 @@ int main()
                 else
                     status = "Сначала создай героя.";
             }
+            if (ImGui::Button("Инвентарь оружия", ImVec2(-1, 42)))
+                currentState = GameState::CharacterInfo;
             if (ImGui::Button("Сохранить игру", ImVec2(-1, 42)))
                 status = player.Save("save.txt") ? "Игра сохранена." : "Не удалось сохранить игру.";
             if (ImGui::Button("Загрузить игру", ImVec2(-1, 42)))
@@ -183,26 +183,61 @@ int main()
                     className = "Паладин";
                 ImGui::Text("Класс: %s", className);
                 ImGui::Text("Уровень: %d", character->GetLevel());
-                ImGui::Text("Раса: %s", GetRaceName(character->GetRace()));
-                if (character->GetRace() == Race::Angel) ImGui::TextWrapped("Бонус: +20%% к броне.");
-                else if (character->GetRace() == Race::Demon) ImGui::TextWrapped("Бонус: +20%% к урону.");
-                else if (character->GetRace() == Race::Dragonborn) ImGui::TextWrapped("Бонусы: +20%% к здоровью, +10%% к урону.");
-                else if (character->GetRace() == Race::Nephilim) ImGui::TextWrapped("Бонусы: +10%% к здоровью, урону и броне.");
-                else ImGui::TextWrapped("Сбалансированные характеристики без особых бонусов.");
-                ImGui::Text("Прокрутки расы: %u", player.GetRaceSpins());
-                if (ImGui::Button("Прокрутить расу", ImVec2(-1, 36)))
-                {
-                    if (player.GetRaceSpins() > 0)
-                        status = std::string("Выпала раса: ") + GetRaceName(player.RollRace()) + ". Осталось прокруток: " + std::to_string(player.GetRaceSpins());
-                    else
-                        status = "Нет доступных прокруток.";
-                }
                 if (!status.empty()) ImGui::TextWrapped("%s", status.c_str());
                 ImGui::Text("Здоровье: %u", character->GetHealth());
                 ImGui::Text("Урон: %u", character->GetDamage());
                 ImGui::Text("Броня: %u", character->GetArmor());
                 if (auto* warrior = dynamic_cast<Warrior*>(character))
+                {
                     ImGui::Text("Сила: %d", warrior->GetStrength());
+                    ImGui::Separator();
+                    ImGui::Text("Инвентарь оружия");
+                    if (ImGui::Button("Найти случайное оружие"))
+                    {
+                        warrior->AddRandomWeapon(static_cast<unsigned int>(character->GetLevel()));
+                        status = "Новое оружие добавлено в инвентарь и экипировано.";
+                    }
+                    for (std::size_t i = 0; i < warrior->GetWeaponCount(); ++i)
+                    {
+                        const Weapon* weapon = warrior->GetWeaponAt(i);
+                        if (!weapon) continue;
+                        ImGui::PushID(static_cast<int>(i));
+                        ImGui::Text("%zu. %s | %s | урон: %u (итого %u)%s",
+                            i + 1, weapon->name.c_str(), GetWeaponQualityName(weapon->quality),
+                            weapon->damage, weapon->GetEffectiveDamage(),
+                            i + 1 == warrior->GetWeaponCount() ? " [Экипировано]" : "");
+                        ImGui::PopID();
+                    }
+                    const int weaponCount = static_cast<int>(warrior->GetWeaponCount());
+                    if (weaponCount > 0)
+                    {
+                        equipWeaponIndex = std::clamp(equipWeaponIndex, 0, weaponCount - 1);
+                        ImGui::SliderInt("Выбрать оружие для экипировки", &equipWeaponIndex, 0, weaponCount - 1);
+                        if (ImGui::Button("Экипировать выбранное"))
+                        {
+                            warrior->EquipWeapon(static_cast<std::size_t>(equipWeaponIndex));
+                            status = "Оружие экипировано.";
+                        }
+                    }
+                    if (weaponCount > 1)
+                    {
+                        compareWeaponA = std::clamp(compareWeaponA, 0, weaponCount - 1);
+                        compareWeaponB = std::clamp(compareWeaponB, 0, weaponCount - 1);
+                        ImGui::Text("Сравнение оружия");
+                        ImGui::SliderInt("Первое оружие", &compareWeaponA, 0, weaponCount - 1);
+                        ImGui::SliderInt("Второе оружие", &compareWeaponB, 0, weaponCount - 1);
+                        const Weapon* first = warrior->GetWeaponAt(static_cast<std::size_t>(compareWeaponA));
+                        const Weapon* second = warrior->GetWeaponAt(static_cast<std::size_t>(compareWeaponB));
+                        if (first && second && compareWeaponA != compareWeaponB)
+                        {
+                            const int difference = static_cast<int>(first->GetEffectiveDamage()) - static_cast<int>(second->GetEffectiveDamage());
+                            ImGui::Text("%s: %u урона", first->name.c_str(), first->GetEffectiveDamage());
+                            ImGui::Text("%s: %u урона", second->name.c_str(), second->GetEffectiveDamage());
+                            ImGui::Text("Разница: %+d", difference);
+                        }
+                    }
+                    if (!status.empty()) ImGui::TextWrapped("%s", status.c_str());
+                }
                 if (auto* wizard = dynamic_cast<Wizard*>(character))
                     ImGui::Text("Интеллект: %d", wizard->GetIntellect());
             }
